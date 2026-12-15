@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gluten-Free Shelf{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.5; }
+    a { color: #0b5cad; }
+    header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #d0d7de; margin-bottom: 1.5rem; }
+    form input { padding: .5rem; width: 60%; font-size: 1rem; }
+    form button { padding: .5rem 1rem; font-size: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #eaeef2; }
+    .badge { display: inline-block; padding: .2rem .7rem; border-radius: 999px; font-weight: 600; }
+    .unsafe { background: #ffebe9; color: #a40e26; }
+    .unknown { background: #fff8c5; color: #7d4e00; }
+    .no_terms_found { background: #eaeef2; color: #424a53; }
+    .note { background: #f6f8fa; border-left: 4px solid #8c959f; padding: .75rem 1rem; margin: 1rem 0; }
+    code { font-size: .9em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="/" style="color:inherit;text-decoration:none">Gluten-Free Shelf</a></h1>
+    <small>Baseline version · not a safety tool yet</small>
+  </header>
+  {% block content %}{% endblock %}
+  <p class="note">This page shows a naive keyword baseline. The real engine (grammar, rule language, compiler and analyzer) is still to be built. Always read the product label.</p>
+</body>
+</html>

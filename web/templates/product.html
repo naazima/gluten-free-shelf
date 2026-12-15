@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ p.product_name }} · Gluten-Free Shelf{% endblock %}
+{% block content %}
+<p><a href="/">← Back to search</a></p>
+<h2>{{ p.product_name }}</h2>
+<p>{{ p.brands }} · <code>{{ p.code }}</code></p>
+
+<h3>Baseline check</h3>
+<p><span class="badge {{ result.verdict }}">{{ result.verdict.replace('_', ' ') }}</span></p>
+<ul>
+  {% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}
+</ul>
+
+<h3>Ingredients</h3>
+<p>{{ p.ingredients_text or "No ingredient text available." }}</p>
+
+<h3>Open Food Facts tags</h3>
+<table>
+  <tr><th>Allergens</th><td>{{ p.allergens_tags | join(", ") or "none" }}</td></tr>
+  <tr><th>May contain</th><td>{{ p.traces_tags | join(", ") or "none" }}</td></tr>
+  <tr><th>Labels</th><td>{{ p.labels_tags | join(", ") or "none" }}</td></tr>
+</table>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" action="/">
+  <input name="q" value="{{ query }}" placeholder="Search by name, brand or barcode" autofocus>
+  <button type="submit">Search</button>
+</form>
+<p>{{ total }} products in the database.{% if query %} Showing matches for "{{ query }}".{% endif %}</p>
+{% if products %}
+<table>
+  <thead><tr><th>Barcode</th><th>Product</th><th>Brand</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr>
+      <td><code>{{ p.code }}</code></td>
+      <td><a href="/product/{{ p.code }}">{{ p.product_name }}</a></td>
+      <td>{{ p.brands }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No products found. Import data with <code>python -m gfshelf.cli import data/sample/products.jsonl</code>.</p>
+{% endif %}
+{% endblock %}
