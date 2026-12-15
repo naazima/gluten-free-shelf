@@ -22,7 +22,7 @@ People with celiac disease often struggle to tell whether a product is truly saf
 
 **Working today (the starting codebase, used as the test harness):**
 
-- **Importer:** loads Open Food Facts products (JSON Lines) into SQLite, validating UPC-A and EAN-13 barcodes and skipping bad records with a report
+- **Importer:** loads products in the Open Food Facts JSON Lines format into SQLite, validating UPC-A and EAN-13 barcodes and skipping bad records with a report
 - **Database:** product name, brand, ingredient text, and allergen, "may contain" and label tags
 - **Baseline gluten check:** a deliberately naive keyword search. It never says "safe", and it has known mistakes (buckwheat, "wheat-free", maltodextrin) that are pinned down in tests for the real engine to fix
 - **Command line:** import, search and check products
